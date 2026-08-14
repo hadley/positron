@@ -14,6 +14,7 @@ import { IAuxiliaryWindowsMainService } from '../../../auxiliaryWindow/electron-
 import { IConfigurationService } from '../../../configuration/common/configuration.js';
 import { IDialogMainService } from '../../../dialogs/electron-main/dialogMainService.js';
 import { IEnvironmentMainService } from '../../../environment/electron-main/environmentMainService.js';
+import { IGlobalKeybindingsMainService } from '../../../globalKeybindings/electron-main/globalKeybindingsMainService.js';
 import { IInstantiationService } from '../../../instantiation/common/instantiation.js';
 import { ILifecycleMainService } from '../../../lifecycle/electron-main/lifecycleMainService.js';
 import { IPositronStandaloneModeMainService } from '../../../positronStandaloneMode/common/positronStandaloneMode.js';
@@ -118,6 +119,7 @@ describe('NativeHostMainService hideWindow/showWindow', () => {
 			stubInterface<IRequestService>({}),
 			stubInterface<IProxyAuthService>({}),
 			stubInterface<IInstantiationService>({}),
+			stubInterface<IGlobalKeybindingsMainService>({}),
 			stubInterface<IPositronStandaloneModeMainService>({ onDidChange: claimChanges.event }),
 		));
 		return { service, windows, claimChanges };
